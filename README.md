@@ -121,6 +121,12 @@ SUPABASE_SERVICE_ROLE_KEY=
 CONNPASS_API_KEY=
 ```
 
+`.env.local` を作成したら、次のコマンドで Git の除外ルールを確認できます。`.gitignore` の `.env*` ルールが表示されれば、`.env.local` は除外対象です。
+
+```bash
+git check-ignore -v -- .env.local
+```
+
 開発サーバーを起動します。
 
 ```bash
