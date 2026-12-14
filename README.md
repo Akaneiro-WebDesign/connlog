@@ -111,7 +111,7 @@ npm ci
 
 `npm ci` は、`package-lock.json` に記録されたバージョンで依存パッケージをインストールするため、開発者間で同じバージョンを使えます。
 
-`.env.local` を作成し、以下の環境変数を設定します。
+`package.json` と同じ階層に `.env.local` を作成し、以下の環境変数を設定します。
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
