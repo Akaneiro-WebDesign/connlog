@@ -97,6 +97,24 @@ MVP公開時は、少人数のテスト利用を想定したSupabase招待制で
 
 ローカル環境で動作させる場合は、各自でSupabaseプロジェクトとconnpass APIキーを用意し、必要な環境変数を設定してください。
 
+### Supabaseの準備
+
+ローカル開発では、開発用のSupabaseプロジェクトを用意し、
+以下の設定とデータベース構成を準備する必要があります。
+
+- Supabase Authの認証・招待設定
+- `public.users`、`public.events`、`public.tags`、`public.notes` テーブル
+- ユーザーごとのデータアクセスを制御するRLS Policy
+- 認証ユーザー作成時のプロフィール初期化処理
+
+データベースの構成については、[ConnLogシステム全体像](docs/architecture/connlog-system-overview.md)を参照してください。
+
+既存DBに対する制約・RLS Policy・DB関数の変更用SQLは、[docs/db/](docs/db/) に記録しています。
+
+これらのSQLは既存のテーブルと設定を前提としているため、新規Supabaseプロジェクトの初期構築には別途スキーマの準備が必要です。
+
+### アプリケーションの起動
+
 Node.jsは22系を使用します。以下は、Node.jsのバージョン管理ツール
 nvmがインストールされている環境での手順です。
 `.nvmrc`を使ってNode.jsを切り替えます。
