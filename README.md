@@ -182,12 +182,33 @@ http://localhost:3000
 | `npm run build` | 本番ビルドを実行 |
 | `npm run start` | ビルド済みアプリを起動 |
 | `npm run lint` | lintを実行 |
+| `npm test` | 自動テストを実行 |
 
 本番用にビルドしたアプリをローカルで確認する場合は、ビルドが成功した後に起動します。
 
 ```bash
 npm run build && npm run start
 ```
+
+### 自動テスト
+
+Node.js標準のテスト機能（`node:test`、`node:assert/strict`）を使用しています。
+
+```bash
+npm test
+```
+
+テストコードは `tests/` ディレクトリで管理しています。
+
+現在は、URLの安全性を検証する `getSafeHttpUrl` の単体テストを実装しています。
+
+- HTTP・HTTPSのURLの許可
+- URLの前後の空白除去
+- 許可されていないURLスキームの拒否
+- 不正なURLや空の入力値の拒否
+
+テスト実行時に `MODULE_TYPELESS_PACKAGE_JSON` の警告が表示される場合があります。
+これはモジュール形式の判定に関する警告であり、テストの失敗を示すものではありません。
 
 ## 開発ステータス
 
